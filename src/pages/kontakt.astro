@@ -2,6 +2,7 @@
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import ContactUs from '~/components/widgets/Contact.astro';
+import Features2 from '~/components/widgets/Features2.astro';
 
 const metadata = {
   title: 'Contact',
@@ -13,13 +14,21 @@ const metadata = {
 <Layout metadata={metadata}>
   <!-- HeroText Widget ******************* -->
 
-  <HeroText tagline="Kontakt" title="Schreibe mir eine Nachricht!" />
+  <HeroText
+    tagline="Kontakt"
+    title="Schreibe mir eine Nachricht!"
+    subtitle="Möchtest Du bei meinem Projekt MilenaToLA hautnah dabei sein? Oder bist Du an einem geführten Badmintontraining bei eurem Firmenanlass interessiert? Dann schreib mir eine Nachricht und ich melde mich bei dir!"
+  />
 
   <ContactUs
     id="form"
-    title="Schreibe mir eine Nachricht!"
-    subtitle="Möchtest Du bei meinem Projekt MilenaToLA hautnah dabei sein? Oder bist Du an einem geführten Badmintontraining bei eurem Firmenanlass interessiert? Dann schreib mir eine Nachricht und ich melde mich bei dir!"
+    button="Absenden"
     inputs={[
+      {
+        type: 'text',
+        name: 'name',
+        label: 'Vor-/Nachname',
+      },
       {
         type: 'email',
         name: 'email',
@@ -31,9 +40,43 @@ const metadata = {
     }}
     disclaimer={{
       label:
-        'Durch das Absenden dieses Kontaktformulars stimmst du der Sammlung Deiner persönlichen Daten zu.',
+        'Durch das Absenden dieses Kontaktformulars stimmst du der Sammlung deiner persönlichen Daten zu.',
     }}
-    description="Ich freue mich über deine Nachricht und werde mich so schnell wie möglich bei dir melden!"
+  />
+
+  <Features2
+    title=""
+    items={[
+      {
+        title: 'General support',
+        description: `Chat with us for inquiries related to account management, website navigation, payment issues, accessing purchased templates or general questions about the website's functionality.`,
+      },
+      {
+        title: 'Contact sales',
+        description:
+          'Chat with us for questions about purchases, customization options, licensing for commercial use, inquiries about specific template, etc.',
+      },
+      {
+        title: 'Technical support',
+        description:
+          'Chat with us when facing issues like template installation, problems editing difficulties, compatibility issues with software or download errors, or other technical challenges related to using the templates.',
+      },
+      {
+        title: 'Phone',
+        description: '+1 (234) 567-890',
+        icon: 'tabler:headset',
+      },
+      {
+        title: 'Email',
+        description: 'contact@support.com',
+        icon: 'tabler:mail',
+      },
+      {
+        title: 'Location',
+        description: '1234 Lorem Ipsum St, 12345, Miami, EEUU',
+        icon: 'tabler:map-pin',
+      },
+    ]}
   />
 
 </Layout>
