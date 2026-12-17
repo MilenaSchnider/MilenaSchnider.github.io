@@ -79,7 +79,12 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '', a
   {
     action && (
       <div class="mt-6">
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGz73jY61pBGpO5Q" data-action="contact" />
+        <div
+          id="contact-turnstile"
+          class="cf-turnstile"
+          data-sitekey="0x4AAAAAAGz73jY61pBGpO5Q"
+          data-action="contact"
+        />
       </div>
     )
   }
@@ -108,7 +113,15 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '', a
   }
 </form>
 
+<!-- Nachricht "Erfolgreich abgeschickt" -->
 <script>
+  declare global {
+    interface Window {
+      turnstile?: {
+        reset: (element?: HTMLElement) => void;
+      };
+    }
+  }
   const form = document.querySelector<HTMLFormElement>('form[action]');
   const status = document.querySelector<HTMLParagraphElement>('#form-status');
 
@@ -127,15 +140,15 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '', a
 
       if (response.ok) {
         status.textContent = 'Erfolgreich abgeschickt';
-
-        window.setTimeout(() => {
-          window.location.href = '/';
-        }, 2000);
+        form.reset();
+        window.turnstile?.reset();
       } else {
         status.textContent = await response.text();
+        window.turnstile?.reset();
       }
     } catch {
       status.textContent = 'Die Nachricht konnte nicht gesendet werden.';
+      window.turnstile?.reset();
     }
   });
 </script>
