@@ -11,16 +11,46 @@
  * Learn more at https://developers.cloudflare.com/workers/
  */
 
+const corsHeaders = {
+	'Access-Control-Allow-Origin': 'https://milenaschnider.ch',
+	'Access-Control-Allow-Methods': 'POST, OPTIONS',
+	'Access-Control-Allow-Headers': 'Content-Type',
+};
+
+/**Hilfsfunktion für CORS-Antworten */
+function corsResponse(body: string, status = 200): Response {
+	return new Response(body, {
+		status,
+		headers: {
+			...corsHeaders,
+			'Content-Type': 'text/plain; charset=utf-8',
+		},
+	});
+}
+
 export default {
 	async fetch(request, env): Promise<Response> {
-		/**Anzahl Einsendungen pro IP begrenzen (Schutz vor Bots) */
+		/**"Nachricht versendet" Options-Anfragen und falsche Herkunft abweisen. */
+		if (request.method === 'OPTIONS') {
+			return new Response(null, {
+				status: 204,
+				headers: corsHeaders,
+			});
+		}
+
+		const origin = request.headers.get('Origin');
+		if (origin && origin !== 'https://milenaschnider.ch') {
+			return corsResponse('Unzulässige Herkunft.', 403);
+		}
+
+		/**Rate-Limit-Prüfung */
 		const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
 		const { success } = await env.CONTACT_RATE_LIMIT.limit({
 			key: ip,
 		});
 
 		if (!success) {
-			return new Response('Zu viele Einsendungen. Bitte später erneut versuchen.', {
+			return corsResponse('Zu viele Einsendungen. Bitte später erneut versuchen.', {
 				status: 429,
 			});
 		}
@@ -34,7 +64,7 @@ export default {
 		const token = formData.get('cf-turnstile-response');
 
 		if (typeof token !== 'string' || token.length === 0) {
-			return new Response('Turnstile-Token fehlt.', { status: 400 });
+			return corsResponse('Turnstile-Token fehlt.', { status: 400 });
 		}
 
 		const siteverifyResponse = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
@@ -47,7 +77,7 @@ export default {
 		});
 
 		if (!siteverifyResponse.ok) {
-			return new Response('Turnstile-Prüfung ist nicht verfügbar.', { status: 503 });
+			return corsResponse('Turnstile-Prüfung ist nicht verfügbar.', { status: 503 });
 		}
 
 		const verification = (await siteverifyResponse.json()) as {
@@ -57,7 +87,7 @@ export default {
 		};
 
 		if (!verification.success || verification.hostname !== 'milenaschnider.ch' || verification.action !== 'contact') {
-			return new Response('Turnstile-Prüfung fehlgeschlagen.', { status: 403 });
+			return corsResponse('Turnstile-Prüfung fehlgeschlagen.', { status: 403 });
 		}
 
 		/**Mail an mich senden */
@@ -77,6 +107,6 @@ export default {
 			text: `Hallo ${name},\n\nVielen Dank für deine Nachricht. Ich melde mich bald bei dir.\n\nDeine Nachricht: ${message}\n\nLiebe Grüsse\nMilena Schnider`,
 		});
 
-		return new Response('Nachricht gesendet.');
+		return corsResponse('Nachricht gesendet.');
 	},
 } satisfies ExportedHandler<Env>;
