@@ -58,13 +58,13 @@ export default {
 			text: `Name: ${name}\nE-Mail: ${email}\nNachricht: ${message}`,
 		});
 
-		/**Mail an den Absender senden
+		/**Mail an den Absender senden*/
     await env.EMAIL.send({
       to: email,
       from: 'kontakt@milenaschnider.ch',
       subject: 'Wir haben deine Nachricht erhalten',
       text: `Hallo ${name},\n\nVielen Dank für deine Nachricht. Ich melde mich bald bei dir.\n\nDeine Nachricht: ${message}\n\nLiebe Grüsse\nMilena Schnider`,
-    }); */
+    }); 
 
 		return new Response('Nachricht gesendet.');
 	},
