@@ -2,10 +2,11 @@
 import type { Form as Props } from '~/types';
 import Button from '~/components/ui/Button.astro';
 
-const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } = Astro.props;
+const { inputs, textarea, disclaimer, button = 'Contact us', description = '', action } = Astro.props;
 ---
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
-<form>
+<form action={action} method={action ? 'POST' : undefined}>
   {
     inputs &&
       inputs.map(
@@ -63,6 +64,18 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } 
             {disclaimer.label}
           </label>
         </div>
+      </div>
+    )
+  }
+
+  {
+    action && (
+      <div class="mt-6">
+        <div
+          class="cf-turnstile"
+          data-sitekey="0x4AAAAAAGz73jY61pBGpO5Q"
+          data-action="contact"
+        ></div>
       </div>
     )
   }
