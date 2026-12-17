@@ -13,6 +13,17 @@
 
 export default {
 	async fetch(request, env): Promise<Response> {
+		/**Anzahl Einsendungen pro IP begrenzen (Schutz vor Bots) */
+		const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
+		const { success } = await env.CONTACT_RATE_LIMIT.limit({
+			key: ip,
+		});
+
+		if (!success) {
+			return new Response('Zu viele Einsendungen. Bitte später erneut versuchen.', {
+				status: 429,
+			});
+		}
 		const formData = await request.formData();
 
 		const name = String(formData.get('name') ?? '');
