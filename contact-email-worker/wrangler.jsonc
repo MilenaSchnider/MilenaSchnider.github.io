@@ -8,15 +8,15 @@
 	"main": "src/index.ts",
 	"compatibility_date": "2026-12-07",
 	"observability": {
-		"enabled": true
+		"enabled": true,
 	},
 	"upload_source_maps": true,
 	"send_email": [
 		{
 			"name": "EMAIL",
 			"allowed_sender_addresses": ["kontakt@milenaschnider.ch"],
-			"remote": true
-		}
+			"remote": true,
+		},
 	],
 	/**
 	 * Smart Placement

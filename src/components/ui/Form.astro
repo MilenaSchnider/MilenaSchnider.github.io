@@ -4,6 +4,7 @@ import Button from '~/components/ui/Button.astro';
 
 const { inputs, textarea, disclaimer, button = 'Contact us', description = '', action } = Astro.props;
 ---
+
 <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 <form action={action} method={action ? 'POST' : undefined}>
@@ -71,11 +72,7 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '', a
   {
     action && (
       <div class="mt-6">
-        <div
-          class="cf-turnstile"
-          data-sitekey="0x4AAAAAAGz73jY61pBGpO5Q"
-          data-action="contact"
-        ></div>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGz73jY61pBGpO5Q" data-action="contact" />
       </div>
     )
   }

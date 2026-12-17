@@ -6,9 +6,9 @@ Focused review of the public contact form and its Cloudflare email Worker, based
 
 ## Finding
 
-| # | Severity | File | Lines | Vulnerability | Confidence |
-|---|----------|------|-------|---------------|------------|
-| 1 | MEDIUM | `contact-email-worker/src/index.ts` | 20, 34-39 | The public Worker sends an automatic confirmation to the email address supplied by the form, without server-side anti-abuse checks. This can be used to send unwanted messages from the site's sender address and harm its reputation or deliverability. | 9/10 |
+| #   | Severity | File                                | Lines     | Vulnerability                                                                                                                                                                                                                                            | Confidence |
+| --- | -------- | ----------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| 1   | MEDIUM   | `contact-email-worker/src/index.ts` | 20, 34-39 | The public Worker sends an automatic confirmation to the email address supplied by the form, without server-side anti-abuse checks. This can be used to send unwanted messages from the site's sender address and harm its reputation or deliverability. | 9/10       |
 
 The form's `type="email"` is browser-side validation only and cannot be relied on by the Worker. The Wrangler configuration restricts the sender address, but does not restrict recipients.
 
