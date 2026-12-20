@@ -147,7 +147,8 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '', a
         window.turnstile?.reset();
       }
     } catch {
-      status.textContent = 'Die Nachricht konnte nicht gesendet werden.\nÜberprüfe die angegebene Email-Adresse und versuche es erneut.';
+      status.textContent =
+        'Die Nachricht konnte nicht gesendet werden.\nÜberprüfe die angegebene Email-Adresse und versuche es erneut.';
       window.turnstile?.reset();
     }
   });
