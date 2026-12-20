@@ -60,10 +60,11 @@ export default {
 		const email = String(formData.get('email') ?? '');
 		const message = String(formData.get('message') ?? '');
 
-		/**Nachrichtenlänge prüfen */
+		/**Nachrichtenlänge prüfen 
 		if (message.length > 5001) {
 			return corsResponse('Die Nachricht darf höchstens 5000 Zeichen enthalten.', 400);
 		}
+		*/
 
 		/**Turnstile-Token prüfen */
 		const token = formData.get('cf-turnstile-response');
