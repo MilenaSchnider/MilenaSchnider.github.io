@@ -96,6 +96,14 @@ export default {
 			return corsResponse('Turnstile-Prüfung fehlgeschlagen.', { status: 403 });
 		}
 
+		/**Mail an den Absender senden*/
+		await env.EMAIL.send({
+			to: email,
+			from: 'kontakt@milenaschnider.ch',
+			subject: 'Wir haben deine Nachricht erhalten',
+			text: `Hallo ${name},\n\nVielen Dank für deine Nachricht. Ich melde mich bald bei dir.\n\nDeine Nachricht: ${message}\n\nLiebe Grüsse\nMilena Schnider`,
+		});
+
 		/**Mail an mich senden */
 		await env.EMAIL.send({
 			to: env.CONTACT_TO,
@@ -103,14 +111,6 @@ export default {
 			replyTo: email,
 			subject: `Kontaktformular: ${name}`,
 			text: `Name: ${name}\nE-Mail: ${email}\nNachricht: ${message}`,
-		});
-
-		/**Mail an den Absender senden*/
-		await env.EMAIL.send({
-			to: email,
-			from: 'kontakt@milenaschnider.ch',
-			subject: 'Wir haben deine Nachricht erhalten',
-			text: `Hallo ${name},\n\nVielen Dank für deine Nachricht. Ich melde mich bald bei dir.\n\nDeine Nachricht: ${message}\n\nLiebe Grüsse\nMilena Schnider`,
 		});
 
 		return corsResponse('Nachricht gesendet.');
