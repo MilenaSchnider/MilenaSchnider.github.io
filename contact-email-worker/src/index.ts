@@ -61,7 +61,7 @@ export default {
 		const message = String(formData.get('message') ?? '');
 
 		/**Nachrichtenlänge prüfen */
-		if (message.length > 5000) {
+		if (message.length > 5001) {
 			return corsResponse('Die Nachricht darf höchstens 5000 Zeichen enthalten.', 400);
 		}
 
